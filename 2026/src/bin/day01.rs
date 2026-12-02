@@ -19,39 +19,37 @@ fn read_file() -> Vec<i32> {
 }
 
 fn part1(input: &[i32]) -> i32 {
-    let mut m = HashMap::new();
-    for i in input {
-        let count = m.entry(i).or_insert(0);
-        *count += 1;
+    let mut m: HashMap<i32, u32> = HashMap::new();
+    for &n in input {
+        *m.entry(n).or_default() += 1;
     }
 
     let first = *m.iter().max_by_key(|p| p.1).unwrap().0;
-    m.remove_entry(first);
+    m.remove(&first);
 
     let second = *m.iter().max_by_key(|p| p.1).unwrap().0;
-    m.remove_entry(second);
+    m.remove(&second);
 
     let third = *m.iter().max_by_key(|p| p.1).unwrap().0;
 
-    return first * second * third;
+    first * second * third
 }
 
 fn part2(input: &[i32]) -> i32 {
-    let mut m = HashMap::new();
-    for i in input {
-        let count = m.entry(i).or_insert(0);
-        *count += 1;
+    let mut m: HashMap<i32, u32> = HashMap::new();
+    for &n in input {
+        *m.entry(n).or_default() += 1;
     }
 
     let first = *m.iter().min_by_key(|p| p.1).unwrap().0;
-    m.remove_entry(first);
+    m.remove(&first);
 
     let second = *m.iter().min_by_key(|p| p.1).unwrap().0;
-    m.remove_entry(second);
+    m.remove(&second);
 
     let third = *m.iter().min_by_key(|p| p.1).unwrap().0;
 
-    return first * second * third;
+    first * second * third
 }
 
 #[cfg(test)]
